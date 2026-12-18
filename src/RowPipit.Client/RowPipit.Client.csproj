@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../Shared/NetworkPackage.props" />
+  <PropertyGroup>
+    <Description>Async typed HTTP client and LINQ queries for a RowPipit server.</Description>
+    <PackageTags>linq;rowpipit;database;client;http</PackageTags>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="RowPipit.Objects.Client" />
+  </ItemGroup>
+</Project>

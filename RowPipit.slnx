@@ -1,0 +1,20 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/RowPipit.Objects/RowPipit.Objects.csproj" />
+    <Project Path="src/RowPipit.Objects.Client/RowPipit.Objects.Client.csproj" />
+    <Project Path="src/RowPipit.Client/RowPipit.Client.csproj" />
+    <Project Path="src/RowPipit.Server/RowPipit.Server.csproj" />
+    <Project Path="src/RowPipit.Host/RowPipit.Host.csproj" />
+    <Project Path="src/RowPipit/RowPipit.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/RowPipit.CrashWriter/RowPipit.CrashWriter.csproj" />
+    <Project Path="tests/RowPipit.Tests/RowPipit.Tests.csproj" />
+  </Folder>
+  <Folder Name="/samples/">
+    <Project Path="samples/ObjectGraph/ObjectGraph.csproj" />
+    <Project Path="samples/RemoteOrders/RemoteOrders.csproj" />
+    <Project Path="samples/DurableOrders/DurableOrders.csproj" />
+    <Project Path="samples/Orders/Orders.csproj" />
+  </Folder>
+</Solution>

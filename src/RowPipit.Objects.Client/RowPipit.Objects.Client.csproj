@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <PackageGuide>objects</PackageGuide>
+  </PropertyGroup>
+  <Import Project="../Shared/NetworkPackage.props" />
+  <PropertyGroup>
+    <Description>Remote graph transactions over an authenticated RowPipit connection.</Description>
+    <PackageTags>rowpipit;database;objects;graph;transactions</PackageTags>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../RowPipit.Client/RowPipit.Client.csproj" />
+    <ProjectReference Include="../RowPipit.Objects/RowPipit.Objects.csproj" />
+  </ItemGroup>
+</Project>

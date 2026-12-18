@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <PackageGuide>objects</PackageGuide>
+  </PropertyGroup>
+  <Import Project="../Shared/NetworkPackage.props" />
+  <PropertyGroup>
+    <Description>Embedded object database with persistent references, cycles, atomic transactions and crash recovery.</Description>
+    <PackageTags>rowpipit;database;objects;graph;transactions</PackageTags>
+    <DefineConstants>$(DefineConstants);OBJECTS</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../RowPipit/RowPipit.csproj" />
+    <InternalsVisibleTo Include="RowPipit.Server" />
+    <InternalsVisibleTo Include="RowPipit.Objects.Client" />
+    <InternalsVisibleTo Include="RowPipit.Tests" />
+  </ItemGroup>
+</Project>

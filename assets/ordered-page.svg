@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 960 292" width="960" height="292" role="img" aria-labelledby="title description">
+  <title id="title">How the orders query reads three rows</title>
+  <desc id="description">RowPipit uses binary search to locate the 20,000 matching keys in the sorted primary index and reads three row handles from the high end.</desc>
+  <defs>
+    <pattern id="ticks" width="8" height="48" patternUnits="userSpaceOnUse"><rect width="5.5" height="48" rx="2" fill="#84c2b9"/></pattern>
+    <pattern id="hits" width="8" height="48" patternUnits="userSpaceOnUse"><rect width="5.5" height="48" rx="2" fill="#006962"/></pattern>
+    <g id="row"><rect width="192" height="40" rx="8" fill="#00363a"/><circle cx="19" cy="20" r="5" fill="#ffab31"/></g>
+  </defs>
+  <rect width="960" height="292" rx="18" fill="#f9f4e8"/>
+  <g font-family="system-ui, sans-serif" fill="#083e40">
+    <g font-weight="700" font-size="21">
+      <text x="40" y="46">100,000 ordered keys</text>
+      <text x="720" y="46">3 records loaded</text>
+    </g>
+    <g font-size="15" font-weight="500">
+      <text x="40" y="75">The primary index keeps IDs in ascending order.</text>
+      <text x="720" y="75">Start at the highest ID.</text>
+    </g>
+    <rect x="40" y="115" width="512" height="55" fill="url(#ticks)"/>
+    <rect x="552" y="115" width="128" height="55" fill="url(#hits)"/>
+    <path d="M551 104v79M551 193v7h126v-7" fill="none" stroke="#006962" stroke-width="2"/>
+    <path d="M680 139h16q8 0 8-8v-6q0-5 5-5h11" fill="none" stroke="#d77500" stroke-width="3"/>
+    <text x="40" y="198" font-size="15">1</text>
+    <text x="543" y="220" font-size="15">20,000 matches</text>
+    <text x="40" y="253" font-size="17" font-weight="600">A binary search finds the first ID above 80,000.</text>
+    <use xlink:href="#row" x="720" y="100"/><use xlink:href="#row" x="720" y="149"/><use xlink:href="#row" x="720" y="198"/>
+    <g fill="#fff0c8" font-family="monospace" font-size="17" font-weight="600">
+      <text x="760" y="126">ID  100000</text>
+      <text x="760" y="175">ID   99999</text>
+      <text x="760" y="224">ID   99998</text>
+    </g>
+  </g>
+</svg>

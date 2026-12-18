@@ -1,0 +1,45 @@
+name: Build and test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet restore RowPipit.slnx
+      - run: dotnet build RowPipit.slnx -c Release --no-restore -warnaserror
+      - run: dotnet test RowPipit.slnx -c Release --no-build
+      - run: dotnet run --project samples/Orders -c Release --no-build
+      - name: Reopen the same file in a second process
+        shell: pwsh
+        run: |
+          $path = Join-Path $env:RUNNER_TEMP "$([Guid]::NewGuid()).rp"
+          dotnet run --project samples/DurableOrders -c Release --no-build -- $path
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $output = dotnet run --project samples/DurableOrders -c Release --no-build -- $path
+          if ($LASTEXITCODE -or -not ($output -match 'visits 2$')) { throw 'Reopen failed' }
+      - run: dotnet pack src/RowPipit -c Release --no-build -o artifacts
+      - run: dotnet pack src/RowPipit.Client -c Release --no-build -o artifacts
+      - run: dotnet pack src/RowPipit.Server -c Release --no-build -o artifacts
+      - run: dotnet pack src/RowPipit.Objects -c Release --no-build -o artifacts
+      - run: dotnet pack src/RowPipit.Objects.Client -c Release --no-build -o artifacts
+      - run: dotnet publish src/RowPipit.Host -c Release --no-build -o artifacts/host
+      - run: dotnet run --project samples/ObjectGraph -c Release --no-build -- demo-graph.rp
+      - name: Run the shared server and reconnect after restart
+        shell: pwsh
+        run: ./samples/RemoteOrders/Demo.ps1 -Clients 10

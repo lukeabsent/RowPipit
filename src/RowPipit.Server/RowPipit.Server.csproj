@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../Shared/NetworkPackage.props" />
+  <PropertyGroup>
+    <Description>ASP.NET Core endpoints for a shared, persistent RowPipit database.</Description>
+    <PackageTags>linq;rowpipit;database;server;aspnetcore</PackageTags>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="../RowPipit/RowPipit.csproj" />
+    <ProjectReference Include="../RowPipit.Objects/RowPipit.Objects.csproj" />
+  </ItemGroup>
+</Project>

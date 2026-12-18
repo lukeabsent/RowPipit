@@ -1,0 +1,20 @@
+<Project>
+  <PropertyGroup>
+    <PackageGuide Condition="'$(PackageGuide)' == ''">network</PackageGuide>
+    <IsPackable>true</IsPackable>
+    <Version>0.1.0-alpha.4</Version>
+    <Authors>RowPipit contributors</Authors>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
+    <PublishRepositoryUrl>false</PublishRepositoryUrl>
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+    <PathMap>$([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)/..'))=/_/src</PathMap>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Condition="'$(MSBuildProjectName)' != 'RowPipit.Objects.Client'" Include="../Shared/Protocol.cs" Link="Protocol.cs" />
+    <None Include="../../docs/$(PackageGuide).md" Pack="true" PackagePath="README.md" />
+    <None Include="../../assets/icon.png" Pack="true" PackagePath="icon.png" />
+    <None Include="../../LICENSE" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>

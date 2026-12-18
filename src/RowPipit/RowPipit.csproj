@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>true</IsPackable>
+    <Version>0.1.0-alpha.4</Version>
+    <Authors>RowPipit contributors</Authors>
+    <Description>Embedded indexed LINQ tables for .NET with optional disk persistence, write-ahead logging and crash recovery.</Description>
+    <PackageTags>linq;in-memory;index;query;collections</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <PublishRepositoryUrl>false</PublishRepositoryUrl>
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+    <PathMap>$(MSBuildProjectDirectory)=/_/src/RowPipit</PathMap>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="RowPipit.Tests" />
+    <InternalsVisibleTo Include="RowPipit.Server" />
+    <None Include="../../docs/nuget.md" Pack="true" PackagePath="README.md" />
+    <None Include="../../assets/icon.png" Pack="true" PackagePath="icon.png" />
+    <None Include="../../LICENSE" Pack="true" PackagePath="/" />
+    <InternalsVisibleTo Include="RowPipit.Objects" />
+  </ItemGroup>
+</Project>

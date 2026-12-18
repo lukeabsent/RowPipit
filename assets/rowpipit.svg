@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title">
+  <title id="title">RowPipit</title>
+  <rect width="128" height="128" rx="27" fill="#003237"/>
+  <path fill="#fff0c8" d="M25 22H76a28 28 0 0 1 0 56H58V61h18a11 11 0 0 0 0-22H25Z"/>
+  <path fill="#40c4ae" d="M25 48H49V65H25zM25 74H49V91H25z"/>
+  <path fill="#ff9c26" d="M58 84h25l21 22H79Z"/>
+</svg>
